@@ -2,35 +2,46 @@ package engine.command;
 
 import engine.core.World;
 import engine.model.Room;
+import engine.model.Item; // Βεβαιώσου ότι έχεις την κλάση Item
 import java.util.List;
 
 public class TakeCommand implements Command {
 
     @Override
-    public String execute(World world, String[] args) {
-        // 1. Έλεγχος αν ο χρήστης είπε τι θέλει να πάρει (π.χ. "take sword")
+    public void execute(World world, String[] args) {
+        // 1. Έλεγχος αν ο χρήστης είπε τι θέλει να πάρει
         if (args.length == 0) {
-            return "Τι θέλεις να πάρεις;";
+            System.out.println("Τι θέλεις να πάρεις;");
+            return;
         }
 
-        String itemToTake = args[0].toLowerCase();
+        String itemToTakeName = args[0].toLowerCase();
         Room currentRoom = world.getCurrentRoom();
-        List<String> itemsInRoom = currentRoom.getItems();
+        List<Item> itemsInRoom = currentRoom.getItems();
 
-        // 2. Έλεγχος αν το αντικείμενο υπάρχει στο δωμάτιο
+        // 2. Έλεγχος αν το δωμάτιο έχει αντικείμενα
         if (itemsInRoom == null || itemsInRoom.isEmpty()) {
-            return "Δεν υπάρχει τίποτα εδώ για να πάρεις.";
+            System.out.println("Δεν υπάρχει τίποτα εδώ για να πάρεις.");
+            return;
         }
 
         // 3. Αναζήτηση και αφαίρεση
-        for (String itemId : itemsInRoom) {
-            if (itemId.toLowerCase().equals(itemToTake)) {
-                itemsInRoom.remove(itemId);
-                // Εδώ στο μέλλον θα προσθέτουμε το item στο Inventory του Player
-                return "Πήρες το αντικείμενο: " + itemId;
+        Item foundItem = null;
+        for (Item item : itemsInRoom) {
+            if (item.getId().toLowerCase().equals(itemToTakeName) ||
+                    item.getName().toLowerCase().equals(itemToTakeName)) {
+                foundItem = item;
+                break;
             }
         }
 
-        return "Δεν υπάρχει το αντικείμενο '" + itemToTake + "' σε αυτό το δωμάτιο.";
+        if (foundItem != null) {
+            itemsInRoom.remove(foundItem);
+            // Σημείωση: Εδώ θα προστεθεί στο μέλλον η γραμμή:
+            // world.getPlayer().addItemToInventory(foundItem);
+            System.out.println("Πήρες το αντικείμενο: " + foundItem.getName());
+        } else {
+            System.out.println("Δεν υπάρχει το αντικείμενο '" + itemToTakeName + "' σε αυτό το δωμάτιο.");
+        }
     }
 }

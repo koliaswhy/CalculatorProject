@@ -6,10 +6,11 @@ import engine.model.Room;
 public class MoveCommand implements Command {
 
     @Override
-    public String execute(World world, String[] args) {
+    public void execute(World world, String[] args) {
         // 1. Έλεγχος αν δόθηκε κατεύθυνση
         if (args.length == 0) {
-            return "Προς τα πού θέλεις να πας; (π.χ. move north)";
+            System.out.println("Προς τα πού θέλεις να πας;");
+            return;
         }
 
         String direction = args[0].toLowerCase();
@@ -19,19 +20,21 @@ public class MoveCommand implements Command {
         String nextRoomId = currentRoom.getExits().get(direction);
 
         if (nextRoomId == null) {
-            return "Δεν υπάρχει έξοδος προς τα " + direction + "!";
+            System.out.println("Δεν υπάρχει έξοδος προς τα εκεί.");
         }
 
         // 3. Εύρεση του επόμενου δωματίου
         Room nextRoom = world.getRoomById(nextRoomId);
 
         if (nextRoom == null) {
-            return "Σφάλμα: Το δωμάτιο " + nextRoomId + " δεν υπάρχει στον κόσμο.";
+            System.out.println("Σφάλμα: Το δωμάτιο " + nextRoomId + " δεν υπάρχει στον κόσμο.");
+            return;
         }
 
         // 4. Μετακίνηση
         world.setCurrentRoom(nextRoom);
 
-        return "Πήγες στο: " + nextRoom.getName() + "\n" + nextRoom.getDescription();
+        System.out.println("Πήγες στο: " + nextRoom.getName());
+        System.out.println(nextRoom.getDescription());
     }
 }

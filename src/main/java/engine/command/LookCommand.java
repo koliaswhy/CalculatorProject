@@ -2,28 +2,46 @@ package engine.command;
 
 import engine.core.World;
 import engine.model.Room;
+import engine.model.NPC;
+import engine.model.Item;
 
 public class LookCommand implements Command {
 
     @Override
-    public String execute(World world, String[] args) {
-        // Παίρνουμε το τρέχον δωμάτιο από τον κόσμο
+    public void execute(World world, String[] args) { // Αλλαγή σε void
         Room currentRoom = world.getCurrentRoom();
 
         if (currentRoom == null) {
-            return "Σφάλμα: Δεν βρίσκεσαι σε κάποιο δωμάτιο!";
+            System.out.println("Σφάλμα: Δεν βρίσκεσαι σε κάποιο δωμάτιο!");
+            return;
         }
 
-        // Φτιάχνουμε το κείμενο που θα δει ο παίκτης
-        StringBuilder sb = new StringBuilder();
-        sb.append("--- ").append(currentRoom.getName()).append(" ---\n");
-        sb.append(currentRoom.getDescription()).append("\n");
+        // 1. Τίτλος και Περιγραφή Δωματίου
+        System.out.println("\n--- " + currentRoom.getName() + " ---");
+        System.out.println(currentRoom.getDescription());
 
-        // Προαιρετικά: Δείξε τις εξόδους
+        // 2. Εμφάνιση NPCs (Το δικό σου κομμάτι - Εβδομάδα 5)
+        if (currentRoom.getNpcs() != null && !currentRoom.getNpcs().isEmpty()) {
+            System.out.print("Εδώ βρίσκεται: ");
+            for (NPC npc : currentRoom.getNpcs()) {
+                System.out.print("[" + npc.getName() + "] ");
+            }
+            System.out.println();
+        }
+
+        // 3. Εμφάνιση Αντικειμένων
+        if (currentRoom.getItems() != null && !currentRoom.getItems().isEmpty()) {
+            System.out.print("Αντικείμενα στο χώρο: ");
+            for (Item item : currentRoom.getItems()) {
+                System.out.print(item.getName() + " ");
+            }
+            System.out.println();
+        }
+
+        // 4. Εμφάνιση Εξόδων
         if (currentRoom.getExits() != null && !currentRoom.getExits().isEmpty()) {
-            sb.append("Έξοδοι: ").append(currentRoom.getExits().keySet());
+            System.out.println("Έξοδοι: " + currentRoom.getExits().keySet());
         }
-
-        return sb.toString();
+        System.out.println(); // Μια κενή γραμμή για ομορφιά
     }
 }

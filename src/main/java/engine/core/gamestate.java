@@ -1,5 +1,6 @@
 package engine.core;
 
+import engine.model.room;
 import java.util.HashMap;
 import java.util.Map;
 

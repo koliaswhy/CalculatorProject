@@ -2,6 +2,7 @@ package engine.core;
 
 import java.util.ArrayList;
 import java.util.List;
+import engine.model.room;
 
 public class Player {
     private room currentRoom; // Η τρέχουσα τοποθεσία

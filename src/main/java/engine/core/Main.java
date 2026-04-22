@@ -35,9 +35,8 @@ public class Main {
             Command cmd = registry.getCommand(verb);
 
             if (cmd != null) {
-                // Πολυμορφισμός: Καλείται η σωστή execute και παίρνουμε το αποτέλεσμα
-                String response = cmd.execute(world, commandArgs);
-                System.out.println(response);
+                // Απλά καλούμε την execute. Η εντολή θα τυπώσει το μήνυμα μόνη της!
+                cmd.execute(world, commandArgs);
             } else {
                 System.out.println("Δεν γνωρίζω την εντολή '" + verb + "'.");
             }

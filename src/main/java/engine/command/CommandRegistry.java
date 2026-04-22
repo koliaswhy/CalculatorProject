@@ -11,6 +11,7 @@ public class CommandRegistry {
         Command go = new GoCommand();
         Command look = new LookCommand();
         Command take = new TakeCommand();
+        Command talk = new TalkCommand();
 
         // Αντιστοίχιση λέξεων με κλάσεις (Synonyms)
         commands.put("go", go);
@@ -23,6 +24,10 @@ public class CommandRegistry {
         commands.put("take", take);
         commands.put("grab", take);
         commands.put("get", take);
+
+        commands.put("talk", talk);
+        commands.put("speak", talk);
+        commands.put("chat", talk);
     }
 
     public Command getCommand(String verb) {
